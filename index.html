@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chalbar — Автоматизация заказов</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--gold:#D6B36A;
+--bg:#0c111b;
+--card:rgba(255,255,255,0.04);
+--glass:rgba(255,255,255,0.06);
+--text:#f5f5f5;
+--muted:#a1a1aa;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Inter, sans-serif;
+background: radial-gradient(circle at 20% 0%, #1a2336 0%, #0c111b 60%);
+color:var(--text);
+line-height:1.7;
+overflow-x:hidden;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:80px 20px;
+}
+
+h1,h2,h3{
+font-family:"Playfair Display", serif;
+font-weight:500;
+}
+
+.section{
+margin-bottom:120px;
+opacity:0;
+transform:translateY(40px);
+transition:all 1s ease;
+}
+
+.section.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.variant-label{
+letter-spacing:2px;
+font-size:13px;
+color:var(--gold);
+margin-bottom:10px;
+}
+
+.title{
+font-size:36px;
+margin-bottom:40px;
+}
+
+.card{
+background:var(--card);
+backdrop-filter:blur(20px);
+border:1px solid rgba(214,179,106,0.25);
+border-radius:24px;
+padding:40px;
+margin-bottom:30px;
+transition:all .4s ease;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+ul{
+margin-top:15px;
+padding-left:20px;
+}
+
+li{
+margin-bottom:10px;
+color:var(--muted);
+}
+
+.phone-wrapper{
+display:flex;
+justify-content:center;
+margin:80px 0;
+}
+
+.phone{
+width:280px;
+height:560px;
+background:linear-gradient(160deg,#111,#000);
+border-radius:45px;
+padding:18px;
+box-shadow:0 40px 100px rgba(0,0,0,0.7);
+position:relative;
+animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+.screen{
+background:#111827;
+height:100%;
+border-radius:30px;
+padding:25px;
+position:relative;
+overflow:hidden;
+color:white;
+}
+
+.screen h3{
+color:var(--gold);
+margin-bottom:20px;
+}
+
+.menu-item{
+display:flex;
+justify-content:space-between;
+padding:12px 0;
+border-bottom:1px solid rgba(255,255,255,0.05);
+font-size:14px;
+}
+
+.status{
+position:absolute;
+bottom:40px;
+left:25px;
+right:25px;
+}
+
+.status p{
+opacity:0;
+transform:translateY(15px);
+animation:fadeUp .8s forwards;
+}
+
+.status p:nth-child(1){animation-delay:1s;}
+.status p:nth-child(2){animation-delay:3s;}
+.status p:nth-child(3){animation-delay:5s;}
+.status p:nth-child(4){animation-delay:7s;}
+
+@keyframes fadeUp{
+to{opacity:1;transform:translateY(0);}
+}
+
+.final-block{
+text-align:center;
+padding:80px 40px;
+border-radius:30px;
+background:var(--glass);
+backdrop-filter:blur(30px);
+border:1px solid rgba(214,179,106,0.3);
+}
+
+.price-cards{
+display:flex;
+gap:40px;
+justify-content:center;
+margin-top:50px;
+flex-wrap:wrap;
+}
+
+.price-card{
+background:var(--card);
+padding:40px;
+border-radius:25px;
+width:300px;
+transition:.4s;
+}
+
+.price-card:hover{
+transform:translateY(-8px);
+}
+
+.price{
+color:var(--gold);
+font-size:30px;
+margin:20px 0;
+}
+
+@media(max-width:768px){
+.price-cards{flex-direction:column;align-items:center;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ВАРИАНТ 1 -->
+<div class="section">
+<div class="variant-label">ВАРИАНТ 1</div>
+<h1 class="title">Telegram Mini App (внутри Telegram)</h1>
+
+<div class="card">
+<h3>Описание решения</h3>
+<p>Telegram Mini App — это полноценное цифровое приложение внутри Telegram. Это не бот с кнопками, а визуальное мини‑приложение с современным дизайном, адаптированное под фирменный стиль Chalbar.</p>
+</div>
+
+<div class="phone-wrapper">
+<div class="phone">
+<div class="screen">
+<h3>Интерфейс Mini App</h3>
+<div class="menu-item"><span>Хачапури</span><span>590 ₽</span></div>
+<div class="menu-item"><span>Шашлык</span><span>890 ₽</span></div>
+<div class="menu-item"><span>Хинкали</span><span>120 ₽</span></div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Функционал</h3>
+<p>Каталог, корзина, выбор филиала, выбор времени самовывоза, история заказов, повтор заказа в 1 клик, промокоды, программа лояльности и push‑уведомления.</p>
+</div>
+
+<div class="card">
+<h3>Автоматизация</h3>
+<p>Интеграция с iiko, R-Keeper и другими системами. Заказ автоматически передается в систему без участия хостес.</p>
+</div>
+
+<div class="phone-wrapper">
+<div class="phone">
+<div class="screen">
+<h3>Статус заказа</h3>
+<div class="status">
+<p>✅ Заказ принят</p>
+<p>🍳 Готовится</p>
+<p>📦 Передан в выдачу</p>
+<p style="color:var(--gold);">✔ Готов к получению</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- ВАРИАНТ 2 -->
+<div class="section">
+<div class="variant-label">ВАРИАНТ 2</div>
+<h1 class="title">Мобильное приложение Chalbar</h1>
+
+<div class="card">
+<p>Полноценное приложение для iOS и Android. Премиальный UX, независимость от Telegram, более эффективные push‑уведомления и высокий потенциал масштабирования.</p>
+</div>
+</div>
+
+<!-- СТОИМОСТЬ -->
+<div class="section final-block">
+<h2>Стоимость и сроки реализации</h2>
+
+<div class="price-cards">
+<div class="price-card">
+<h3>Telegram Mini App</h3>
+<div class="price">230 000 ₽</div>
+<p>Срок — до 60 дней</p>
+<p>MVP — до 30 дней</p>
+</div>
+
+<div class="price-card">
+<h3>Мобильное приложение</h3>
+<div class="price">1 000 000 ₽</div>
+<p>Срок — до 120 дней</p>
+<p>MVP — до 90 дней</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+const sections=document.querySelectorAll('.section');
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+}
+});
+},{threshold:0.2});
+sections.forEach(section=>observer.observe(section));
+</script>
+
+</body>
+</html>
